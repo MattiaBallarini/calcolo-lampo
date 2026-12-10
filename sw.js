@@ -1,7 +1,7 @@
 // Service worker: l'app funziona offline.
 // Strategia: rete prima (così vedi sempre l'ultima versione), cache se sei offline.
 // Quando aggiungi file nuovi all'app, aggiungili anche a SHELL e incrementa VERSION.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `calcolo-lampo-${VERSION}`;
 const SHELL = [
   './',
@@ -15,6 +15,7 @@ const SHELL = [
   'js/confetti.js',
   'js/games/index.js',
   'js/games/percentuali.js',
+  'js/games/memoria.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

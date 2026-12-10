@@ -15,15 +15,22 @@
 //     allowNegative,
 //     tip,        // spiegazione/scorciatoia (HTML) mostrata dopo un errore
 //   }
+//   // opzionali:
+//   noDifficulty,                 // nasconde la scelta della difficoltà
+//   startSession(),               // chiamato a inizio partita
+//   onAnswer(q, ok, ms),          // dopo ogni risposta (ms = tempo di risposta)
+//   renderProgress() => html, bindProgress(root)   // pannello nelle impostazioni
+//   sessionSummary() => html      // riquadro nei risultati
+//   badge() => testo | null       // badge nel menu al posto del record
 // }
 
 import percentuali from './percentuali.js';
+import memoria from './memoria.js';
 
-export const GAMES = [percentuali];
+export const GAMES = [percentuali, memoria];
 
 // Giochi in arrivo: mostrati nel menu come "presto".
 export const COMING_SOON = [
-  { title: 'Tabelline Turbo', subtitle: 'Moltiplicazioni a raffica', icon: '×', gradient: ['#3db2ff', '#7b61ff'] },
   { title: 'Frazioni', subtitle: 'Da frazione a decimale e ritorno', icon: '½', gradient: ['#22c3a0', '#3db2ff'] },
 ];
 

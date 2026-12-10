@@ -5,9 +5,9 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     const data = raw ? JSON.parse(raw) : {};
-    return { prefs: data.prefs || {}, records: data.records || {} };
+    return { prefs: data.prefs || {}, records: data.records || {}, data: data.data || {} };
   } catch {
-    return { prefs: {}, records: {} };
+    return { prefs: {}, records: {}, data: {} };
   }
 }
 
@@ -23,6 +23,16 @@ export function getPrefs(gameId) {
 
 export function setPrefs(gameId, prefs) {
   state.prefs[gameId] = prefs;
+  save();
+}
+
+// Dati liberi di un gioco (es. progressi della ripetizione dilazionata)
+export function getData(gameId) {
+  return state.data[gameId] || null;
+}
+
+export function setData(gameId, value) {
+  state.data[gameId] = value;
   save();
 }
 

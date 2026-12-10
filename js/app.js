@@ -48,7 +48,7 @@ function prefsFor(game) {
   const allVariants = game.variants.map((v) => v.id);
   const variants = (p.variants || allVariants).filter((v) => allVariants.includes(v));
   return {
-    difficulty: p.difficulty || 'facile',
+    difficulty: game.noDifficulty ? 'std' : p.difficulty || 'facile',
     mode: p.mode || 'sprint',
     variants: variants.length ? variants : allVariants,
   };
@@ -80,9 +80,10 @@ function renderMenu() {
   const cards = GAMES.map((g) => {
     const p = prefsFor(g);
     const rec = getRecord(g.id, 'sprint', p.difficulty);
+    const badge = g.badge ? g.badge() : rec != null ? `🏆 ${rec}` : null;
     return `
       <button class="card game-card" data-go="${g.id}">
-        ${rec != null ? `<span class="badge">🏆 ${rec}</span>` : ''}
+        ${badge ? `<span class="badge">${badge}</span>` : ''}
         <span class="gicon" style="background:${grad(g.gradient)}">${g.icon}</span>
         <span class="gtext"><h3>${esc(g.title)}</h3><p>${esc(g.subtitle)}</p></span>
         <span class="chev">›</span>
@@ -148,8 +149,8 @@ function renderSetup(game) {
         <div><h3>${esc(game.title)}</h3><p>${esc(game.subtitle)}</p></div>
       </div>
 
-      <div class="label">Difficoltà</div>
-      <div class="seg" id="diff">${seg(DIFFICULTIES, 'difficulty')}</div>
+      ${game.noDifficulty ? '' : `<div class="label">Difficoltà</div>
+      <div class="seg" id="diff">${seg(DIFFICULTIES, 'difficulty')}</div>`}
 
       <div class="label">Modalità</div>
       <div class="seg" id="mode">${seg(MODES, 'mode')}</div>
@@ -165,16 +166,20 @@ function renderSetup(game) {
       <div class="setup-actions">
         <button class="btn primary big" id="start">Gioca! ⚡</button>
       </div>
+
+      ${game.renderProgress ? `<div class="label">Progressi</div>${game.renderProgress()}` : ''}
     </section>`);
+  game.bindProgress?.(node);
 
   const recEl = node.getElementById('rec');
   const updateRecord = () => {
     if (prefs.mode === 'zen') { recEl.textContent = 'Nessun record: allenati con calma'; return; }
-    const d = DIFFICULTIES.find((x) => x.id === prefs.difficulty).label;
+    const d = DIFFICULTIES.find((x) => x.id === prefs.difficulty)?.label;
     const m = MODES.find((x) => x.id === prefs.mode).label;
     recEl.textContent = `${recordText(prefs.mode, getRecord(game.id, prefs.mode, prefs.difficulty))}`;
-    recEl.title = `${m} · ${d}`;
-    recEl.parentElement.querySelector('small').textContent = `Record · ${m} · ${d}`;
+    const label = d ? `${m} · ${d}` : m;
+    recEl.title = label;
+    recEl.parentElement.querySelector('small').textContent = `Record · ${label}`;
   };
   updateRecord();
 
@@ -206,6 +211,7 @@ function renderSetup(game) {
 function renderPlay(game) {
   const prefs = prefsFor(game);
   const { mode, difficulty } = prefs;
+  game.startSession?.();
 
   const s = {
     q: null, input: '', negative: false,
@@ -353,6 +359,7 @@ function renderPlay(game) {
     const ok = Math.abs(given - q.answer) < 1e-6;
     s.history.push({ q, given, ok });
     s.answerTimes.push(s.elapsed - s.qStart);
+    game.onAnswer?.(q, ok, s.elapsed - s.qStart);
 
     if (mode === 'serie') {
       const d = el.dots.children[s.history.length - 1];
@@ -503,7 +510,8 @@ function renderResults(game, prefs, s) {
     acc >= 50 ? ['🙂', 'Niente male!'] :
     total === 0 ? ['😴', 'Partita vuota'] : ['💪', 'Continua così!'];
 
-  const mistakes = s.history.filter((x) => !x.ok).map((x) => `
+  const seenQ = new Set();
+  const mistakes = s.history.filter((x) => !x.ok && !seenQ.has(x.q.html) && seenQ.add(x.q.html)).map((x) => `
     <div class="card mistake">
       <div class="q">${x.q.html.replace(/class="n[^"]*"/g, '')}</div>
       <div class="a"><span class="you">${fmtAnswer(x.q, x.given)}</span><span class="ok">${fmtAnswer(x.q, x.q.answer)}</span></div>
@@ -512,12 +520,13 @@ function renderResults(game, prefs, s) {
 
   const d = DIFFICULTIES.find((x) => x.id === difficulty);
   const m = MODES.find((x) => x.id === mode);
+  const sub = d ? `${m.emo} ${m.label} · ${d.emo} ${d.label}` : `${m.emo} ${m.label}`;
 
   const node = h(`
     <section class="screen results">
       <div class="big-emoji">${emoji}</div>
       <h2>${title}</h2>
-      <p class="sub">${m.emo} ${m.label} · ${d.emo} ${d.label}</p>
+      <p class="sub">${sub}</p>
       <div class="card score-card">
         <div class="main">${main}</div>
         <div class="rec ${isNew ? 'new' : ''}">${recLine}</div>
@@ -527,6 +536,7 @@ function renderResults(game, prefs, s) {
         <div class="card"><strong>${avg ? fmtTime(avg) : '—'}</strong><small>per risposta</small></div>
         <div class="card"><strong>🔥 ${s.bestStreak}</strong><small>serie migliore</small></div>
       </div>
+      ${game.sessionSummary ? game.sessionSummary() : ''}
       ${mistakes ? `<div class="label">Da ripassare</div><div class="mistakes">${mistakes}</div>` : ''}
       <div class="result-actions">
         <button class="btn" id="menu">Menu</button>

@@ -381,3 +381,31 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+/* ---------- Memoria: progressi ---------- */
+.mem-progress { padding: 16px; text-align: left; }
+.mem-head { display: flex; align-items: baseline; justify-content: space-between; }
+.mem-head strong { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; }
+.mem-head strong small { font-size: .5em; color: var(--muted); font-weight: 600; }
+.mem-head span { font-family: var(--font-display); font-weight: 600; color: var(--violet); font-size: 1.2rem; }
+.mem-bar { height: 10px; border-radius: 99px; background: var(--soft); overflow: hidden; margin: 8px 0 12px; }
+.mem-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--sky), var(--mint)); border-radius: 99px; }
+.mem-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .75rem; font-weight: 700; color: var(--muted); }
+.mem-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.mem-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.mem-sub { font-family: var(--font-display); font-weight: 600; margin: 16px 0 6px; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: 1px; }
+.mgrid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; }
+.mg-h { font-size: .62rem; font-weight: 800; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.mg-c { aspect-ratio: 1; border-radius: 4px; cursor: pointer; }
+.mgrid.sq .mg-c { aspect-ratio: auto; padding: 5px 0; text-align: center; font-size: .72rem; font-weight: 800; border-radius: 6px; }
+.l-off { background: transparent; cursor: default; }
+.l-new { background: var(--soft); }
+.l0 { background: var(--bad); color: #fff; }
+.l1 { background: var(--coral-2); color: #fff; }
+.l2, .l3 { background: var(--yellow); color: #2b2340; }
+.l4 { background: #8fdcc4; color: #2b2340; }
+.l5 { background: var(--mint); color: #fff; }
+.mem-note { font-size: .8rem; color: var(--muted); font-weight: 600; margin: 12px 0 4px; min-height: 2.4em; }
+.mem-progress .btn.ghost { font-size: .85rem; padding: 6px 10px; color: var(--muted); }
+.mem-summary { padding: 12px; margin-bottom: 16px; font-weight: 700; }
+.mem-summary small { display: block; color: var(--muted); margin-top: 4px; }
