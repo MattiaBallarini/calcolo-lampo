@@ -6,6 +6,9 @@ Giochi di calcolo mentale veloce, come PWA installabile su Android.
 - **Percentuali**: percentuale di un numero, che % è, trova il totale, sconti/aumenti, variazione %.
   Tre difficoltà (numeri tondi · max 1 decimale · max 2 decimali) e tre modalità
   (Sprint 60s · Serie da 10 · Allenamento libero). Record e preferenze salvati sul dispositivo.
+- **Memoria**: tabelline 11–20 (anche × 2–9) e quadrati 11–50, da sapere a memoria.
+  Ripetizione dilazionata per singolo fatto (Leitner): sale di livello solo se rispondi giusto
+  in meno di 2,5 s; ripassi a 5 min, 1, 3, 7, 21 giorni. Mappa colorata dei progressi.
 
 ## Installare sul telefono
 Apri il sito con Chrome su Android → menu ⋮ → **Installa app**.
