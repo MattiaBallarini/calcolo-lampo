@@ -409,3 +409,4 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .mem-progress .btn.ghost { font-size: .85rem; padding: 6px 10px; color: var(--muted); }
 .mem-summary { padding: 12px; margin-bottom: 16px; font-weight: 700; }
 .mem-summary small { display: block; color: var(--muted); margin-top: 4px; }
+.mgrid.small { max-width: 300px; }

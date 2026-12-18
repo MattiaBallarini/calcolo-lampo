@@ -129,7 +129,7 @@ function renderSetup(game) {
 
   const seg = (items, key) => items.map((it) => `
     <button data-k="${key}" data-v="${it.id}" class="${prefs[key] === it.id ? 'on' : ''}">
-      <span class="emo">${it.emo}</span>${it.label}<small>${it.note}</small>
+      <span class="emo">${it.emo}</span>${it.label}<small>${(key === 'difficulty' && game.difficultyNotes?.[it.id]) || it.note}</small>
     </button>`).join('');
 
   const chips = game.variants.map((v) => `

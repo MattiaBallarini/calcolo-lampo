@@ -17,6 +17,7 @@
 //   }
 //   // opzionali:
 //   noDifficulty,                 // nasconde la scelta della difficoltà
+//   difficultyNotes: { facile, medio, difficile }   // sostituisce le note delle difficoltà
 //   startSession(),               // chiamato a inizio partita
 //   onAnswer(q, ok, ms),          // dopo ogni risposta (ms = tempo di risposta)
 //   renderProgress() => html, bindProgress(root)   // pannello nelle impostazioni
@@ -26,8 +27,9 @@
 
 import percentuali from './percentuali.js';
 import memoria from './memoria.js';
+import somme from './somme.js';
 
-export const GAMES = [percentuali, memoria];
+export const GAMES = [percentuali, somme, memoria];
 
 // Giochi in arrivo: mostrati nel menu come "presto".
 export const COMING_SOON = [
