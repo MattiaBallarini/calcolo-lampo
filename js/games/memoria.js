@@ -1,20 +1,22 @@
 // Gioco: Memoria — fatti da sapere a memoria (somme 1–9, complementi a 100, tabelline 11–20, quadrati).
 // Ripetizione dilazionata per singolo fatto (sistema Leitner):
 //   - giusto e veloce  → sale di un box (intervallo più lungo)
-//   - giusto ma lento  → resta nel box (min. 1)
+//   - giusto ma lento  → scende di un box (min. 1)
 //   - sbagliato        → box 0, torna dopo poche domande
 // Un fatto è "automatizzato" quando arriva al box più alto.
 import { getData, setData } from '../storage.js';
 
 const ID = 'memoria';
 const FAST_MS = 2500;                 // soglia "veloce", digitazione inclusa
-const FAST_BY_KIND = { add: 2000 };   // le somme a una cifra devono essere più rapide
+const FAST_BY_KIND = { add: 1500, c100: 2000 }; // risposte brevi: soglie più severe
 const fastMs = (f) => FAST_BY_KIND[f.kind] || FAST_MS;
 const MIN = 60_000, DAY = 86_400_000;
-const INTERVALS = [0, 5 * MIN, DAY, 3 * DAY, 7 * DAY, 21 * DAY]; // per box 0..5
+// box 0..7: tanti ripassi distanziati prima di considerare un fatto automatizzato
+const INTERVALS = [0, 10 * MIN, DAY, 2 * DAY, 4 * DAY, 8 * DAY, 16 * DAY, 32 * DAY];
 const TOP = INTERVALS.length - 1;
 const MAX_LEARNING = 6;               // fatti nuovi/deboli in rotazione insieme
 const RELEARN_GAP = 3;                // un errore torna dopo ~3 domande
+const FAST_TO_LEAVE = 3;              // risposte veloci di fila in sessione per uscire dall'apprendimento
 
 // ---------- mazzi ----------
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -129,7 +131,7 @@ function pickFact(deckIds) {
   const due = seen.filter((f) => st(f.id).due <= now && notLast(f))
     .sort((x, y) => st(x.id).box - st(y.id).box || st(x.id).due - st(y.id).due);
   // "in apprendimento": box 0, oppure box 1 non ancora risposto veloce 2 volte in questa sessione
-  const learning = seen.filter((f) => st(f.id).box === 0 || (st(f.id).box === 1 && (session.fast[f.id] || 0) < 2));
+  const learning = seen.filter((f) => st(f.id).box === 0 || (st(f.id).box === 1 && (session.fast[f.id] || 0) < FAST_TO_LEAVE));
 
   // nuovo: dal primo fatto non visto di un mazzo a caso tra quelli scelti
   const decksWithNew = deckIds.filter((d) => (DECKS[d] || []).some((f) => !st(f.id)));
@@ -186,7 +188,7 @@ function onAnswer(q, ok, ms) {
       // prima della scadenza un ripasso veloce conta per la sessione, ma non fa salire oltre il box 1
       if (s.due <= Date.now() || s.box === 0) s.box = Math.min(TOP, s.box + 1);
     }
-    else s.box = Math.max(1, s.box);
+    else { s.box = Math.max(1, s.box - 1); session.fast[id] = 0; }
   } else {
     s.box = 0;
     session.fast[id] = 0;
@@ -204,7 +206,7 @@ const level = (id) => {
   const s = st(id);
   if (!s) return 'l-new';
   if (s.box === TOP) return 'l5';
-  return `l${s.box}`;
+  return s.box <= 1 ? `l${s.box}` : s.box <= 3 ? 'l2' : 'l4';
 };
 const cellTitle = (f) => {
   const s = st(f.id);
@@ -280,8 +282,8 @@ function renderProgress() {
       ${tabGrid()}
       <div class="mem-sub">Quadrati</div>
       ${sqGrid()}
-      <p class="mem-note">Sale di livello solo se rispondi giusto in meno di ${FAST_MS / 1000}s (somme: ${FAST_BY_KIND.add / 1000}s), digitazione inclusa.
-      Ripassi a 5 min, 1, 3, 7, 21 giorni. Tocca una casella per i dettagli.</p>
+      <p class="mem-note">Sale di livello solo se rispondi giusto in meno di ${FAST_MS / 1000}s (somme: ${FAST_BY_KIND.add / 1000}s, complementi: ${FAST_BY_KIND.c100 / 1000}s), digitazione inclusa. Se rispondi giusto ma lento scendi di un livello.
+      Ripassi a 10 min, 1, 2, 4, 8, 16, 32 giorni. Tocca una casella per i dettagli.</p>
       <button class="btn ghost" data-mem-reset>↺ Azzera progressi</button>
     </div>`;
 }
