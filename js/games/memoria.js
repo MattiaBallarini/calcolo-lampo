@@ -271,7 +271,7 @@ function renderProgress() {
       </div>
       <div class="mem-bar"><i style="width:${pct}%"></i></div>
       <div class="mem-legend">
-        <span><i class="l-new"></i>nuovo</span><span><i class="l0"></i>da rifare</span>
+        <span><i class="l-new"></i>nuovo</span><span><i class="l0"></i>da rifare</span><span><i class="l1"></i>appena imparato</span>
         <span><i class="l2"></i>in corso</span><span><i class="l4"></i>quasi</span><span><i class="l5"></i>automatico</span>
       </div>
       <div class="mem-sub">Somme 1–9</div>

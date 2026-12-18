@@ -1,7 +1,7 @@
 // Service worker: l'app funziona offline.
 // Strategia: rete prima (così vedi sempre l'ultima versione), cache se sei offline.
 // Quando aggiungi file nuovi all'app, aggiungili anche a SHELL e incrementa VERSION.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `calcolo-lampo-${VERSION}`;
 const SHELL = [
   './',
