@@ -10,7 +10,8 @@ Giochi di calcolo mentale veloce, come PWA installabile su Android.
   Dopo un errore mostra i metodi: in sequenza, coppie tonde, arrotonda e correggi.
 - **Memoria**: somme 1–9, complementi a 100, tabelline 11–20 (anche × 2–9) e quadrati 11–50, da sapere a memoria.
   Ripetizione dilazionata per singolo fatto (Leitner): sale di livello solo se rispondi giusto
-  in meno di 2,5 s (somme: 2 s); ripassi a 5 min, 1, 3, 7, 21 giorni. Mappa colorata dei progressi.
+  in meno di 2,5 s (somme 1,5 s, complementi 2 s), scende se giusto ma lento;
+  ripassi a 10 min, 1, 2, 4, 8, 16, 32 giorni. Mappa colorata dei progressi.
 
 ## Installare sul telefono
 Apri il sito con Chrome su Android → menu ⋮ → **Installa app**.
